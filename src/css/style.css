@@ -3,6 +3,22 @@
   font-family: Nunito;
 }
 
+:root {
+  /* CSS HEX */
+  --cornsilk: #faeeccff;
+  --black: #060403ff;
+  --camel: #aa9174ff;
+  --coffee-bean: #715433ff;
+  --cinnamon-wood: #b16443ff;
+
+  /* CSS HSL */
+  --cornsilk: hsla(44, 82%, 89%, 1);
+  --black: hsla(20, 33%, 2%, 1);
+  --camel: hsla(32, 24%, 56%, 1);
+  --coffee-bean: hsla(32, 38%, 32%, 1);
+  --cinnamon-wood: hsla(18, 45%, 48%, 1);
+}
+
 h1,
 h2,
 h3,
@@ -15,5 +31,53 @@ body {
 }
 
 body {
+  background-color: var(--cornsilk);
+  min-height: 100vh;
   font-family: Nunito;
+}
+
+/* Header */
+
+header {
+  border-bottom: 1px solid var(--camel);
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  > nav {
+    display: flex;
+    gap: 46px;
+    margin-right: 16px;
+  }
+}
+
+.header-logo,
+.nav-link {
+  color: var(--black);
+  text-decoration: none;
+  transition: color 200ms ease;
+
+  &:hover {
+    color: var(--cinnamon-wood);
+  }
+}
+
+.header-logo {
+  font-size: 2em;
+}
+
+.nav-link {
+  font-size: 1.2em;
+}
+
+#content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.current-page {
+  color: var(--coffee-bean);
+  font-weight: bold;
 }
