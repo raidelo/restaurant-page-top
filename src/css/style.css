@@ -81,3 +81,17 @@ header {
   color: var(--coffee-bean);
   font-weight: bold;
 }
+
+/* About */
+
+.about-page {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  justify-content: center;
+}
+
+.schedule-row {
+  display: flex;
+  justify-content: space-evenly;
+  background-color: var(--camel);
+}

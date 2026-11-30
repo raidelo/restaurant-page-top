@@ -36,4 +36,30 @@ function highlightCurrentPage(page) {
   });
 }
 
-export { setContent, highlightCurrentPage };
+/**
+ *
+ * @param {string} textContent
+ * @param {string[]} [classList]
+ * @returns {HTMLSpanElement}
+ */
+function createSpan(textContent, classList) {
+  const s = document.createElement("span");
+  s.textContent = textContent;
+  if (classList) classList.forEach((c) => s.classList.add(c));
+  return s;
+}
+
+/**
+ *
+ * @param {HTMLElement[]} elements
+ * @param {string[]} [classList]
+ * @returns {HTMLDivElement}
+ */
+function createDiv(elements, classList) {
+  const s = document.createElement("div");
+  s.append(...elements);
+  if (classList) classList.forEach((c) => s.classList.add(c));
+  return s;
+}
+
+export { setContent, highlightCurrentPage, createSpan, createDiv };
