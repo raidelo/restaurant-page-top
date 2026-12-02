@@ -14,17 +14,63 @@ const schedule = [
 export default function About() {
   const div = createDiv(
     [
-      ...schedule.map((s) =>
-        createDiv(
-          [createSpan(s.days), createSpan(`${s.hourStart} - ${s.hourEnd}`)],
-          ["schedule-row"],
-        ),
+      createDiv(
+        [
+          ...schedule.map((s) =>
+            createDiv(
+              [createSpan(s.days), createSpan(`${s.hourStart} - ${s.hourEnd}`)],
+              ["schedule-row"],
+            ),
+          ),
+        ],
+        ["schedule"],
       ),
-      createDiv([createSpan("Subject:"), document.createElement("input")]),
-      createDiv([
-        createSpan("Description:"),
-        document.createElement("textarea"),
-      ]),
+      createDiv(
+        [
+          createDiv(
+            [
+              createSpan("Subject:"),
+              (() => {
+                const inp = document.createElement("input");
+                inp.id = "subject-input";
+                return inp;
+              })(),
+            ],
+            ["contact-subject"],
+          ),
+          createDiv(
+            [
+              createSpan("Description:"),
+              (() => {
+                const inp = document.createElement("textarea");
+                inp.id = "description-input";
+                return inp;
+              })(),
+            ],
+            ["contact-description"],
+          ),
+          createDiv(
+            [
+              (() => {
+                const b = document.createElement("button");
+                b.id = "content-submit";
+                b.type = "submit";
+                b.appendChild(createSpan("Submit"));
+                return b;
+              })(),
+              (() => {
+                const b = document.createElement("button");
+                b.id = "content-discard";
+                b.type = "button";
+                b.appendChild(createSpan("Discard"));
+                return b;
+              })(),
+            ],
+            ["contact-submit-row"],
+          ),
+        ],
+        ["contact"],
+      ),
     ],
     ["about-page"],
   );
