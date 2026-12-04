@@ -18,6 +18,8 @@
   --camel: hsla(32, 24%, 56%, 1);
   --coffee-bean: hsla(32, 38%, 32%, 1);
   --cinnamon-wood: hsla(18, 45%, 48%, 1);
+
+  --star-size: 20px;
 }
 
 h1,
@@ -65,7 +67,7 @@ header {
 }
 
 .header-logo {
-  font-size: 2em;
+  font-size: 1.4em;
 }
 
 .nav-link {
@@ -177,5 +179,57 @@ header {
 
   > span {
     font-size: 16px;
+  }
+}
+
+/* Home */
+
+.hero {
+  margin: 20px 0 40px;
+  font-size: 4em;
+  text-align: center;
+}
+
+.reviews-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-rows: auto;
+  justify-self: center;
+  justify-items: center;
+  max-width: 800px;
+  margin-top: 80px;
+  gap: 40px;
+}
+
+.reviews-content {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  grid-template-areas:
+    "featured featured"
+    "normal normal";
+  row-gap: 10px;
+  column-gap: 50px;
+}
+
+.review[data-featured] {
+  grid-area: featured;
+}
+
+.review-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.review-stars {
+  display: grid;
+  grid-template-columns: repeat(5, min-content);
+  gap: 4px;
+
+  .review-star {
+    > svg {
+      width: var(--star-size);
+      height: var(--star-size);
+    }
   }
 }
