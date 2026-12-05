@@ -274,3 +274,72 @@ header {
     }
   }
 }
+
+/* Menu */
+
+.menu-page {
+  display: grid;
+  grid-template-columns: 700px;
+  gap: 50px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.menu-category {
+  display: grid;
+  gap: 20px;
+}
+
+.menu-category-title {
+  font-size: 2em;
+  color: var(--coffee-bean);
+  border-bottom: 2px solid var(--camel);
+  padding-bottom: 10px;
+}
+
+.menu-items {
+  display: grid;
+  gap: 16px;
+}
+
+.menu-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
+  background-color: var(--camel);
+  border-radius: 20px;
+  padding: 16px 24px;
+
+  .menu-item-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--black);
+  }
+
+  .menu-item-price {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--coffee-bean);
+    justify-self: end;
+  }
+
+  .menu-item-description {
+    grid-column: 1 / -1;
+    color: var(--black);
+    font-size: 0.95em;
+  }
+}
+
+.menu-item[data-featured] {
+  background-color: var(--cinnamon-wood);
+  color: var(--cornsilk);
+
+  .menu-item-name,
+  .menu-item-description {
+    color: var(--cornsilk);
+  }
+
+  .menu-item-price {
+    color: var(--cornsilk-acent);
+  }
+}
