@@ -3,76 +3,81 @@
 import { createDiv, createSpan } from "./utils.js";
 
 const schedule = [
-  { days: "Monday - Saturday", hourStart: "09:00:00", hourEnd: "23:00:00" },
-  { days: "Sunday", hourStart: "09:00:00", hourEnd: "15:00:00" },
+  { days: "Monday - Saturday", hourStart: "09:00", hourEnd: "23:00" },
+  { days: "Sunday", hourStart: "09:00", hourEnd: "15:00" },
+];
+
+const facts = [
+  { label: "Since", value: "2018" },
+  { label: "Cuisine", value: "Seasonal" },
+  { label: "Seats", value: "48" },
 ];
 
 /**
- *
  * @returns {HTMLDivElement}
  */
 export default function About() {
-  const div = createDiv(
+  const hero = document.createElement("h2");
+  hero.textContent = "Our story";
+  hero.classList.add("hero");
+
+  const story = createDiv(
     [
+      (() => {
+        const p = document.createElement("p");
+        p.textContent =
+          "We opened in 2018 with a simple idea: cook with what the season gives, " +
+          "serve honest portions, and treat everyone like they're coming home. " +
+          "The menu changes every few weeks because the market does too.";
+        p.classList.add("about-text");
+        return p;
+      })(),
+      (() => {
+        const p = document.createElement("p");
+        p.textContent =
+          "The bread is baked every morning, the coffee is roasted a few streets away, " +
+          "and the team has worked together for years. Come in on a rainy Tuesday — " +
+          "they'll probably remember you next time.";
+        p.classList.add("about-text");
+        return p;
+      })(),
+    ],
+    ["about-story"],
+  );
+
+  const factsRow = createDiv(
+    facts.map((f) =>
       createDiv(
         [
-          ...schedule.map((s) =>
-            createDiv(
-              [createSpan(s.days), createSpan(`${s.hourStart} - ${s.hourEnd}`)],
-              ["schedule-row"],
-            ),
-          ),
+          createSpan(f.label, ["fact-label"]),
+          createSpan(f.value, ["fact-value"]),
         ],
+        ["fact"],
+      ),
+    ),
+    ["about-facts"],
+  );
+
+  const scheduleSection = createDiv(
+    [
+      (() => {
+        const h = document.createElement("h3");
+        h.textContent = "Hours";
+        h.classList.add("section-subtitle");
+        return h;
+      })(),
+      createDiv(
+        schedule.map((s) =>
+          createDiv(
+            [createSpan(s.days), createSpan(`${s.hourStart} – ${s.hourEnd}`)],
+            ["schedule-row"],
+          ),
+        ),
         ["schedule"],
       ),
-      createDiv(
-        [
-          createDiv(
-            [
-              createSpan("Subject:"),
-              (() => {
-                const inp = document.createElement("input");
-                inp.id = "subject-input";
-                return inp;
-              })(),
-            ],
-            ["contact-subject"],
-          ),
-          createDiv(
-            [
-              createSpan("Description:"),
-              (() => {
-                const inp = document.createElement("textarea");
-                inp.id = "description-input";
-                return inp;
-              })(),
-            ],
-            ["contact-description"],
-          ),
-          createDiv(
-            [
-              (() => {
-                const b = document.createElement("button");
-                b.id = "content-submit";
-                b.type = "submit";
-                b.appendChild(createSpan("Submit"));
-                return b;
-              })(),
-              (() => {
-                const b = document.createElement("button");
-                b.id = "content-discard";
-                b.type = "button";
-                b.appendChild(createSpan("Discard"));
-                return b;
-              })(),
-            ],
-            ["contact-submit-row"],
-          ),
-        ],
-        ["contact"],
-      ),
     ],
-    ["about-page"],
+    ["about-schedule"],
   );
-  return div;
+
+  return createDiv([hero, story, factsRow, scheduleSection], ["about-page"]);
 }

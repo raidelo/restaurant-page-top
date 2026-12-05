@@ -90,8 +90,55 @@ header {
 .about-page {
   display: grid;
   grid-template-columns: 700px;
-  gap: 50px;
+  gap: 40px;
   justify-content: center;
+  margin-top: 20px;
+}
+
+.about-text {
+  line-height: 1.6;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.fact {
+  display: grid;
+  gap: 4px;
+  background-color: var(--camel);
+  border-radius: 20px;
+  padding: 16px 20px;
+  text-align: center;
+
+  .fact-label {
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--coffee-bean);
+  }
+
+  .fact-value {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--black);
+  }
+}
+
+.section-subtitle {
+  font-size: 1.5em;
+  color: var(--coffee-bean);
+  border-bottom: 2px solid var(--camel);
+  padding-bottom: 8px;
+}
+
+.about-schedule {
+  display: grid;
+  gap: 16px;
 }
 
 .schedule {
@@ -109,77 +156,6 @@ header {
   background-color: var(--camel);
   border-radius: 20px;
   padding: 5px 40px;
-}
-
-.contact {
-  display: grid;
-  grid-template-columns: subgrid;
-  gap: 10px;
-}
-
-.contact-subject,
-.contact-description {
-  display: grid;
-  grid-template-columns: subgrid;
-}
-
-.contact-subject {
-  > input {
-    width: 200px;
-  }
-}
-
-.contact-description {
-  > textarea {
-    height: 150px;
-    width: 400px;
-    max-width: 100%;
-  }
-}
-
-.contact-submit-row {
-  display: flex;
-  justify-content: flex-start;
-  gap: 12px;
-}
-
-#content-submit {
-  background-color: var(--cinnamon-wood);
-
-  > span {
-    font-weight: bold;
-  }
-
-  &:hover {
-    box-shadow: 4px 4px 8px -4px var(--coffee-bean);
-  }
-}
-
-#content-discard {
-  background-color: var(--cornsilk-acent);
-
-  &:hover {
-    box-shadow: 4px 4px 8px -4px var(--camel);
-  }
-}
-
-#content-submit,
-#content-discard {
-  border: none;
-  border-radius: 12px;
-  padding: 6px 12px;
-
-  transition-property: box-shadow, scale;
-  transition-timing-function: ease;
-  transition-duration: 150ms;
-
-  &:hover {
-    scale: 1.05;
-  }
-
-  > span {
-    font-size: 16px;
-  }
 }
 
 /* Home */
