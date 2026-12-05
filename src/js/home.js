@@ -9,6 +9,24 @@ const STAR_SVG = `
 </svg>
 `;
 
+const highlights = [
+  {
+    id: 1,
+    title: "Daily bread",
+    text: "Baked every morning with sourdough starter and local flour.",
+  },
+  {
+    id: 2,
+    title: "Seasonal cooking",
+    text: "The menu changes with the market, not the other way around.",
+  },
+  {
+    id: 3,
+    title: "Single-origin coffee",
+    text: "Roasted a few blocks away, served as espresso or filter.",
+  },
+];
+
 const reviews = [
   {
     id: 1,
@@ -40,9 +58,55 @@ const reviews = [
  * @returns {HTMLDivElement}
  */
 export default function Home() {
-  const hero = document.createElement("h2");
-  hero.textContent = "Awesome Restaurant";
-  hero.classList.add("hero");
+  const hero = createDiv(
+    [
+      (() => {
+        const h = document.createElement("h2");
+        h.textContent = "Awesome Restaurant";
+        h.classList.add("hero");
+        return h;
+      })(),
+      (() => {
+        const p = document.createElement("p");
+        p.textContent =
+          "Honest cooking, fresh bread, and a place worth coming back to.";
+        p.classList.add("hero-subtitle");
+        return p;
+      })(),
+      (() => {
+        const btn = document.createElement("a");
+        btn.textContent = "See the menu";
+        btn.href = "#menu";
+        btn.dataset.route = "menu";
+        btn.classList.add("cta-button");
+        return btn;
+      })(),
+    ],
+    ["hero-section"],
+  );
+
+  const highlightsSection = createDiv(
+    highlights.map((h) =>
+      createDiv(
+        [
+          (() => {
+            const t = document.createElement("h3");
+            t.textContent = h.title;
+            t.classList.add("highlight-title");
+            return t;
+          })(),
+          (() => {
+            const p = document.createElement("p");
+            p.textContent = h.text;
+            p.classList.add("highlight-text");
+            return p;
+          })(),
+        ],
+        ["highlight"],
+      ),
+    ),
+    ["highlights-section"],
+  );
 
   const reviewsSection = createDiv(
     [
@@ -96,5 +160,5 @@ export default function Home() {
     ["reviews-section"],
   );
 
-  return createDiv([hero, reviewsSection]);
+  return createDiv([hero, highlightsSection, reviewsSection], ["home-page"]);
 }

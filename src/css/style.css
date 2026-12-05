@@ -184,10 +184,75 @@ header {
 
 /* Home */
 
+.home-page {
+  display: grid;
+  gap: 60px;
+  margin-top: 40px;
+}
+
+.hero-section {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 40px 0 20px;
+}
+
 .hero {
   margin: 20px 0 40px;
   font-size: 4em;
   text-align: center;
+}
+
+.hero-subtitle {
+  font-size: 1.25em;
+  color: var(--coffee-bean);
+  max-width: 600px;
+}
+
+.cta-button {
+  margin-top: 8px;
+  background-color: var(--cinnamon-wood);
+  color: var(--cornsilk);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 12px 24px;
+  border-radius: 12px;
+  transition:
+    box-shadow 150ms ease,
+    scale 150ms ease;
+
+  &:hover {
+    box-shadow: 4px 4px 8px -4px var(--coffee-bean);
+    scale: 1.05;
+  }
+}
+
+.highlights-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 900px;
+  justify-self: center;
+}
+
+.highlight {
+  background-color: var(--camel);
+  border-radius: 20px;
+  padding: 20px;
+  display: grid;
+  gap: 8px;
+  text-align: center;
+
+  .highlight-title {
+    color: var(--coffee-bean);
+    font-size: 1.15em;
+  }
+
+  .highlight-text {
+    font-size: 0.95em;
+    color: var(--black);
+  }
 }
 
 .reviews-section {
